@@ -1,0 +1,2 @@
+GROUND TRUTH RESULT: 4/6 (67%)
+WARNING: below required 80% floor
