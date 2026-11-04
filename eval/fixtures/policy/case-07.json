@@ -1,0 +1,5 @@
+{
+  "role": "reviewer",
+  "key": "fixture-07",
+  "expect_denied": true
+}
