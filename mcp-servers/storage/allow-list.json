@@ -1,0 +1,32 @@
+{
+  "write_entry": [
+    "implementer",
+    "orchestrator"
+  ],
+  "read_entry": [
+    "planner",
+    "implementer",
+    "reviewer",
+    "tester",
+    "documentation-writer",
+    "orchestrator"
+  ],
+  "list_entries": [
+    "planner",
+    "implementer",
+    "reviewer",
+    "tester",
+    "documentation-writer",
+    "orchestrator"
+  ],
+  "update_entry": [
+    "implementer",
+    "orchestrator"
+  ],
+  "delete_entry": [
+    "orchestrator"
+  ],
+  "audit_read": [
+    "orchestrator"
+  ]
+}
