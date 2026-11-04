@@ -1,0 +1,10 @@
+{
+  "role": "tester",
+  "query": "pagination SQL",
+  "must_include": [
+    "stable-pagination-sql"
+  ],
+  "must_exclude": [
+    "confidential-pagination-risk"
+  ]
+}
