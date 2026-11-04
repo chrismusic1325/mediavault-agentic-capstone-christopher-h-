@@ -1,0 +1,10 @@
+{
+  "role": "planner",
+  "query": "repository memory",
+  "must_include": [
+    "repository-authority"
+  ],
+  "must_exclude": [
+    "confidential-pagination-risk"
+  ]
+}

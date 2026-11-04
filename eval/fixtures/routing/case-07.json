@@ -1,0 +1,4 @@
+{
+  "path": "scripts/check-pipeline-integrity.py",
+  "expected_role": "orchestrator"
+}

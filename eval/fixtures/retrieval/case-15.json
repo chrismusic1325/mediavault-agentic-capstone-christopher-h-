@@ -1,0 +1,10 @@
+{
+  "role": "reviewer",
+  "query": "repository state",
+  "must_include": [
+    "repository-authority"
+  ],
+  "must_exclude": [
+    "confidential-pagination-risk"
+  ]
+}

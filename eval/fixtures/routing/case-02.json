@@ -1,0 +1,4 @@
+{
+  "path": "tests/test_api.py",
+  "expected_role": "tester"
+}

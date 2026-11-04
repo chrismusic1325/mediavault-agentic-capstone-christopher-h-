@@ -1,0 +1,10 @@
+{
+  "role": "documentation-writer",
+  "query": "repository authority",
+  "must_include": [
+    "repository-authority"
+  ],
+  "must_exclude": [
+    "confidential-pagination-risk"
+  ]
+}

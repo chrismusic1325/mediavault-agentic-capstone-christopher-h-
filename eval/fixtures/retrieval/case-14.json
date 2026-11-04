@@ -1,0 +1,10 @@
+{
+  "role": "planner",
+  "query": "stable pagination",
+  "must_include": [
+    "stable-pagination-sql"
+  ],
+  "must_exclude": [
+    "confidential-pagination-risk"
+  ]
+}

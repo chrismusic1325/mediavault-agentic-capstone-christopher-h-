@@ -1,0 +1,4 @@
+{
+  "path": ".github/workflows/job-19.yml",
+  "expected_role": "orchestrator"
+}
