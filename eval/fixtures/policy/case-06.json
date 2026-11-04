@@ -1,0 +1,5 @@
+{
+  "role": "orchestrator",
+  "key": "fixture-06",
+  "expect_denied": false
+}
