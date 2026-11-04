@@ -1,0 +1,5 @@
+{
+  "role": "tester",
+  "key": "fixture-09",
+  "expect_denied": true
+}
