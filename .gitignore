@@ -7,3 +7,11 @@ credentials.json
 token.json
 logs/
 evidence/runtime/
+
+.env
+.env.*
+!.env.example
+.capstone-state/
+evidence/live/
+__pycache__/
+.pytest_cache/

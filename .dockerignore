@@ -1,0 +1,7 @@
+.git
+.env
+.env.*
+.capstone-state
+__pycache__
+.pytest_cache
+evidence/live

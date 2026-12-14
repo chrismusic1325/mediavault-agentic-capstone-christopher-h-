@@ -10,3 +10,6 @@
 | Documentation Writer | document | read/list only | internal | docs output only | no | confidential/state change |
 
 Global tool access is intentionally avoided.
+
+## Why each boundary exists
+Planner reads and retrieves only: prevents planning from changing its own evidence. Implementer writes only the approved feature and lesson: prevents unapproved changes. Reviewer retrieves and reads only: prevents self-approval through editing. Tester runs checks without editing production: prevents fixing tests to hide defects. Orchestrator coordinates, does not substitute for independent roles. Documentation-writer cannot change application source. MCP roles are fixed when the server starts, not selectable as tool arguments. See scripts/mcp_stdio.py for exact input/output schemas and error handling.

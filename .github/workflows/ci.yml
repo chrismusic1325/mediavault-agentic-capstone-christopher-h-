@@ -1,9 +1,9 @@
 name: Capstone CI
-
 on:
   push:
   pull_request:
-
+permissions:
+  contents: read
 jobs:
   policy-gate:
     name: Policy Gate
@@ -11,10 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
+        with:
+          python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python -m pytest eval/test_policy.py -q
-
+      - run: python -m pytest eval/test_policy.py eval/test_mcp_protocol.py -v
   eval-gate:
     name: Evaluation Gate
     runs-on: ubuntu-latest
@@ -22,10 +22,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
+        with:
+          python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python -m pytest eval/test_deterministic.py eval/test_retrieval.py -q
-
+      - run: |
+          mkdir -p evidence/ci
+          set -o pipefail
+          python -m pytest eval -v | tee evidence/ci/test-output.txt
+          python scripts/prove_mcp.py > evidence/ci/mcp-proof.json
+      - name: Restricted Docker boundary
+        run: |
+          docker build -t capstone .
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=256m --cap-drop ALL --security-opt no-new-privileges --memory 1g --cpus 1 capstone python -m pytest -p no:cacheprovider eval -q | tee evidence/ci/container-tests.txt
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=256m capstone sh -c 'id; pwd; ls -a /workspace; touch /workspace/forbidden; test ! -e /workspace/forbidden' 2>&1 | tee evidence/ci/container-boundary.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capstone-verification
+          path: evidence/ci/
   audit-trail:
     name: Audit Trail
     runs-on: ubuntu-latest
@@ -35,8 +49,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir -p evidence/ci
-          printf '{"policy":"%s","eval":"%s"}
-'             "${{ needs.policy-gate.result }}"             "${{ needs.eval-gate.result }}"             > evidence/ci/summary.json
+          python -c 'import json,os; print(json.dumps({"policy":os.environ["POLICY"],"eval":os.environ["EVAL"],"sha":os.environ["GITHUB_SHA"]}))' > evidence/ci/summary.json
+        env:
+          POLICY: ${{ needs.policy-gate.result }}
+          EVAL: ${{ needs.eval-gate.result }}
       - uses: actions/upload-artifact@v4
         with:
           name: capstone-audit
