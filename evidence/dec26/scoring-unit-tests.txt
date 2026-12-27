@@ -1,0 +1,17 @@
+test_all_six (__main__.TestReport.test_all_six) ... ok
+test_bad_gate (__main__.TestReport.test_bad_gate) ... ok
+test_bad_hash (__main__.TestReport.test_bad_hash) ... ok
+test_dimension_floor (__main__.TestReport.test_dimension_floor) ... ok
+test_duplicate (__main__.TestReport.test_duplicate) ... ok
+test_fixture_label (__main__.TestReport.test_fixture_label) ... ok
+test_invalid_score (__main__.TestReport.test_invalid_score) ... ok
+test_missing (__main__.TestReport.test_missing) ... ok
+test_missing_judge (__main__.TestReport.test_missing_judge) ... ok
+test_missing_rationale (__main__.TestReport.test_missing_rationale) ... ok
+test_traversal (__main__.TestReport.test_traversal) ... ok
+test_wrong_dimension (__main__.TestReport.test_wrong_dimension) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.004s
+
+OK
